@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .add,
+  .digit {
+    width: 50px;
+    height: 50PX;
+    margin: 10px;
+    border: solid rgb(57, 23, 23) 3px;
+    border-radius: 10px;
+    box-shadow:5px 5px 5px rgb(0, 0, 0);
+    position: relative;
+    left: 30px;
+    
+    
+    
+  }
+  .digit:hover,.add:hover,#add:hover{
+    background-color: rgba(255, 0, 0, 0.203);
+    color: aliceblue;
+    /* mix-blend-mode: darken; */
+    filter: saturate(7);
+  }
+ 
+  #not{
+    border: 5px solid rgb(32, 31, 31);
+  width: fit-content;
+  background-image:url("https://w0.peakpx.com/wallpaper/653/353/HD-wallpaper-bmw-logo.jpg");
+  background-size: cover;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50% ,-50%);
+  }
+  #add{
+    width: 50px;
+    height: 50px;
+   margin-left: 115px;
+   border-radius: 10px;
+   border: solid rgb(20, 20, 20) 3px;
+     box-shadow:5px 5px 5px rgb(0, 0, 0);
+    
+
+  }
+  #display{
+    width:230px;
+    height: 50px;
+
+    margin: 20px;
+  }
+
+</style>
+
+<body>
+  <div id="not">
+    <input type="text" id="display"><br>
+    <button class="digit" onclick="digit(1)">1</button>
+    <button class="digit" onclick="digit(2)">2</button>
+    <button class="digit" onclick="digit(3)">3</button><br>
+    <button class="digit" onclick="digit(4)">4</button>
+    <button class="digit" onclick="digit(5)">5</button>
+    <button class="digit" onclick="digit(6)">6</button><br>
+    <button class="digit" onclick="digit(7)">7</button>
+    <button class="digit" onclick="digit(8)">8</button>
+    <button class="digit" onclick="digit(9)">9</button><br>
+    <button class="digit" onclick="digit(0)">0</button>
+    <button class="add" onclick="operation('/')">/</button>
+    <button class="add" onclick="operation('*')">*</button><br>
+    <button class="add" onclick="operation('-')">-</button>
+    <button class="add" onclick="operation('+')">+</button>
+    <button class="add" onclick="assign('=')">=</button><br>
+    <button id="add" onclick="clearval()">clear</button>
+  </div>
+  <script>
+    let privalue = null
+    let value = ""
+    let display = document.getElementById("display")
+
+    function clearval() {
+      
+       value=""
+       display.value=value
+       privalue=null
+    }
+    function isCharNumber(char) {
+      return /^\d$/.test(char);
+    }
+    function digit(num) {
+      value += num
+      display.value = value
+    }
+    function operation(op) {
+      if (privalue == null) {
+        privalue = value
+        value = privalue + op
+        display.value = value
+      }
+      else {
+        assign()
+        privalue = value
+        value = value+op
+        display.value = value
+      }
+    }
+
+    function assign() {
+      let fstvalue = ""
+      let secvalue = ""
+      let opperation = null
+      for (let i = 0; i < value.length; i++) {
+        console.log(value.charAt(i));
+        
+        if (isCharNumber(value.charAt(i))) {
+          fstvalue += value.charAt(i)
+        } else {
+          opperation = value.charAt(i)
+          for (let j = i+1; j < value.length; j++) {
+        console.log(value.charAt(j));
+
+            if (isCharNumber(value.charAt(j))) {
+              secvalue += value.charAt(j)
+            }
+          }
+          break;
+        }
+      }
+
+      let res = 0;
+      switch (opperation) {
+        case "+":
+          res = Number(fstvalue) + Number(secvalue)
+          break;
+        case "-":
+          res = Number(fstvalue) - Number(secvalue)
+          break;
+        case "/":
+          res = Number(fstvalue) / Number(secvalue)
+          break;
+        case "*":
+          res = Number(fstvalue) * Number(secvalue)
+          break;
+      }
+      value = String(res)
+      privalue = null
+      display.value = value
+    }
+  
+
+  </script>
+</body>
+
+</html>
